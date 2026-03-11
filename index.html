@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل API - بوت الوسيط الآلي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #27ae60 100%);
+            color: white;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .nav-section {
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+        
+        .nav-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #27ae60;
+            font-size: 1.1em;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background: #27ae60;
+            color: white;
+            border-color: #1e8449;
+            transform: translateX(-5px);
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .content-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+        }
+        
+        .content-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .content-subtitle {
+            color: #7f8c8d;
+            font-size: 1em;
+        }
+        
+        .content-body {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #27ae60;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        
+        .method.get { background: #28a745; }
+        .method.post { background: #007bff; }
+        .method.put { background: #ffc107; color: #212529; }
+        .method.delete { background: #dc3545; }
+        
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            display: block;
+            font-size: 0.95em;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .response-title {
+            color: #27ae60;
+            margin: 15px 0 10px 0;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .note {
+            background: #e8f4fd;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-right: 4px solid #27ae60;
+        }
+        
+        .warning {
+            background: #fde8e8;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-right: 4px solid #e74c3c;
+        }
+        
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .param-table th {
+            background: #27ae60;
+            color: white;
+            padding: 12px 15px;
+            text-align: right;
+        }
+        
+        .param-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .param-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-size: 1.2em;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 280px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                z-index: 100;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                width: 100%;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .content-body {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #27ae60;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e8449;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .telegram-btn {
+            background: #0088cc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .telegram-btn:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+        }
+        
+        .base-url {
+            background: #1a237e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid #3949ab;
+            direction: ltr;
+        }
+        
+        .base-url code {
+            font-size: 1.2em;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #bbdefb;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .status-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    
+    <div class="app-container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🤖 بوت الوسيط الآلي</div>
+                <div class="tagline">واجهة برمجة تطبيقات التداول المتقدمة</div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">🔑 المصادقة</div>
+                <ul class="nav-links">
+                    <li><a href="#authentication" class="nav-link active" data-section="authentication">مقدمة عن المصادقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">💰 الحساب</div>
+                <ul class="nav-links">
+                    <li><a href="#balance" class="nav-link" data-section="balance">رصيد المستخدم</a></li>
+                    <li><a href="#rate" class="nav-link" data-section="rate">أسعار الصرف</a></li>
+                    <li><a href="#limits" class="nav-link" data-section="limits">حدود المسموح</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">🛒 العمليات</div>
+                <ul class="nav-links">
+                    <li><a href="#buy" class="nav-link" data-section="buy">شراء USDT</a></li>
+                    <li><a href="#sell" class="nav-link" data-section="sell">بيع USDT</a></li>
+                    <li><a href="#verify" class="nav-link" data-section="verify">تأكيد تحويل</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">📊 التقارير</div>
+                <ul class="nav-links">
+                    <li><a href="#transactions" class="nav-link" data-section="transactions">آخر المعاملات</a></li>
+                    <li><a href="#order-status" class="nav-link" data-section="order-status">حالة طلب</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">⚙️ الإعدادات</div>
+                <ul class="nav-links">
+                    <li><a href="#alerts" class="nav-link" data-section="alerts">تفعيل التنبيهات</a></li>
+                    <li><a href="#address" class="nav-link" data-section="address">حفظ عنوان المحفظة</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">📋 الحالات</div>
+                <ul class="nav-links">
+                    <li><a href="#order-statuses" class="nav-link" data-section="order-statuses">حالات الطلبات</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="content-title" id="mainTitle">دليل API - بوت الوسيط الآلي</h1>
+                <p class="content-subtitle" id="mainSubtitle">واجهة برمجة التطبيقات المتقدمة للتداول والعمليات المالية</p>
+            </header>
+            
+            <div class="content-body" id="contentBody">
+                <!-- 🔑 المصادقة -->
+                <section id="authentication" class="section active">
+                    <h2 class="section-title">🔑 المصادقة</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>مقدمة عن المصادقة</strong>
+                        <div class="note">
+                            جميع نقاط API تتطلب مفتاح API في رأس الطلب. استخدم الهيدر التالي:
+                            <br><code style="font-size: 1.1em;">X-API-Key: مفتاح_API_الخاص_بك</code>
+                        </div>
+                        <div class="warning">
+                            <strong>⚠️ مهم:</strong> مفتاح API تحصل عليه من البوت عبر زر <strong>🔗 APl •</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 💰 رصيد المستخدم -->
+                <section id="balance" class="section">
+                    <h2 class="section-title">💰 رصيد المستخدم</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>جلب رصيد المستخدم</strong>
+                        <span class="url">https://yourbot.com/api/v1/balance</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "balance_usdt": 150.50,
+  "balance_rial": 81270.00
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة (خطأ):</div>
+                        <div class="code-block">
+{
+  "status": "error",
+  "message": "مفتاح API غير صالح"
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 💱 أسعار الصرف -->
+                <section id="rate" class="section">
+                    <h2 class="section-title">💱 أسعار الصرف</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>جلب أسعار الصرف</strong>
+                        <span class="url">https://yourbot.com/api/v1/rate</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "buy_rate": 540,
+  "sell_rate": 530,
+  "currency": "ريال يمني",
+  "last_update": "2024-01-15 10:30:00"
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📊 حدود المسموح -->
+                <section id="limits" class="section">
+                    <h2 class="section-title">📊 حدود المسموح</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>جلب حدود المسموح</strong>
+                        <span class="url">https://yourbot.com/api/v1/limits</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "buy_min": 2,
+  "buy_max": 30,
+  "sell_min": 2,
+  "sell_max": 50
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 🛒 شراء USDT -->
+                <section id="buy" class="section">
+                    <h2 class="section-title">🛒 شراء USDT</h2>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <strong>شراء USDT</strong>
+                        <span class="url">https://yourbot.com/api/v1/buy</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+  Content-Type: application/json
+                        </div>
+                        
+                        <div class="response-title">📋 جسم الطلب (JSON):</div>
+                        <div class="code-block">
+{
+  "amount": 5,
+  "address": "TFMg1WzjnuMXTneLtXicz2hRLBjSGWiCz6",
+  "network": "TRC20"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 المعلمات:</div>
+                        <table class="param-table">
+                            <tr>
+                                <th>المعلمة</th>
+                                <th>النوع</th>
+                                <th>الوصف</th>
+                            </tr>
+                            <tr>
+                                <td>amount</td>
+                                <td>عدد</td>
+                                <td><span style="color: #dc3545;">(مطلوب)</span> المبلغ بالدولار</td>
+                            </tr>
+                            <tr>
+                                <td>address</td>
+                                <td>نص</td>
+                                <td><span style="color: #dc3545;">(مطلوب)</span> عنوان المحفظة</td>
+                            </tr>
+                            <tr>
+                                <td>network</td>
+                                <td>نص</td>
+                                <td><span style="color: #28a745;">(اختياري)</span> الشبكة (TRC20, BEP20) - افتراضي TRC20</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "تم شراء 5$ بنجاح",
+  "order_id": "BUY_12345",
+  "new_balance": 145.50
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة (رصيد غير كافي):</div>
+                        <div class="code-block">
+{
+  "status": "error",
+  "message": "رصيدك غير كافي",
+  "current_balance": 3.00,
+  "required_amount": 5.00
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 💸 بيع USDT -->
+                <section id="sell" class="section">
+                    <h2 class="section-title">💸 بيع USDT</h2>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <strong>بيع USDT</strong>
+                        <span class="url">https://yourbot.com/api/v1/sell</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+  Content-Type: application/json
+                        </div>
+                        
+                        <div class="response-title">📋 جسم الطلب (JSON):</div>
+                        <div class="code-block">
+{
+  "amount": 10
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "حول 10$ إلى العنوان التالي:",
+  "address": "TFMg1WzjnuMXTneLtXicz2hRLBjSGWiCz6",
+  "network": "TRC20",
+  "order_id": "SELL_12345",
+  "expires_in": "30 دقيقة"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة (رصيد غير كافي):</div>
+                        <div class="code-block">
+{
+  "status": "error",
+  "message": "رصيدك غير كافي",
+  "current_balance": 5.00,
+  "required_amount": 10.00
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ✅ تأكيد تحويل البيع -->
+                <section id="verify" class="section">
+                    <h2 class="section-title">✅ تأكيد تحويل البيع</h2>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <strong>تأكيد تحويل البيع</strong>
+                        <span class="url">https://yourbot.com/api/v1/verify</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+  Content-Type: application/json
+                        </div>
+                        
+                        <div class="response-title">📋 جسم الطلب (JSON):</div>
+                        <div class="code-block">
+{
+  "order_id": "SELL_12345",
+  "txid": "TX123456789"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "تم إضافة 10$ لحسابك",
+  "new_balance": 160.50
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة (TXID خطأ):</div>
+                        <div class="code-block">
+{
+  "status": "error",
+  "message": "المعرف غلط، يرجى التأكد"
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📜 آخر المعاملات -->
+                <section id="transactions" class="section">
+                    <h2 class="section-title">📜 آخر المعاملات</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>جلب آخر المعاملات</strong>
+                        <span class="url">https://yourbot.com/api/v1/transactions</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 المعلمات (Query Parameters):</div>
+                        <table class="param-table">
+                            <tr>
+                                <th>المعلمة</th>
+                                <th>النوع</th>
+                                <th>الوصف</th>
+                            </tr>
+                            <tr>
+                                <td>limit</td>
+                                <td>عدد</td>
+                                <td>عدد المعاملات <span style="color: #28a745;">(اختياري، افتراضي: 10)</span></td>
+                            </tr>
+                        </table>
+                        
+                        <div class="response-title">📋 مثال:</div>
+                        <div class="code-block">
+GET https://yourbot.com/api/v1/transactions?limit=5
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "count": 5,
+  "transactions": [
+    {
+      "id": "BUY_12345",
+      "type": "شراء",
+      "amount": 5,
+      "status": "مكتمل",
+      "date": "2024-01-15 10:30:00"
+    },
+    {
+      "id": "SELL_12344",
+      "type": "بيع",
+      "amount": 10,
+      "status": "مكتمل",
+      "date": "2024-01-14 15:20:00"
+    }
+  ]
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📊 حالة طلب -->
+                <section id="order-status" class="section">
+                    <h2 class="section-title">📊 حالة طلب</h2>
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <strong>جلب حالة طلب</strong>
+                        <span class="url">https://yourbot.com/api/v1/order/{order_id}</span>
+                        
+                        <div class="response-title">📋 مثال:</div>
+                        <div class="code-block">
+GET https://yourbot.com/api/v1/order/SELL_12345
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "order": {
+    "order_id": "SELL_12345",
+    "type": "بيع",
+    "amount": 10,
+    "status": "completed",
+    "date": "2024-01-15 10:30:00",
+    "txid": "TX123456789"
+  }
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 🔔 تفعيل التنبيهات -->
+                <section id="alerts" class="section">
+                    <h2 class="section-title">🔔 تفعيل التنبيهات</h2>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <strong>تفعيل/إلغاء التنبيهات</strong>
+                        <span class="url">https://yourbot.com/api/v1/alert</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+  Content-Type: application/json
+                        </div>
+                        
+                        <div class="response-title">📋 جسم الطلب (JSON):</div>
+                        <div class="code-block">
+{
+  "status": "on"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "🔔 تم تفعيل التنبيهات",
+  "alerts": true
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة (إلغاء):</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "🔕 تم إلغاء التنبيهات",
+  "alerts": false
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 💾 حفظ عنوان المحفظة -->
+                <section id="address" class="section">
+                    <h2 class="section-title">💾 حفظ عنوان المحفظة</h2>
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <strong>حفظ عنوان المحفظة الافتراضي</strong>
+                        <span class="url">https://yourbot.com/api/v1/setaddress</span>
+                        
+                        <div class="response-title">📋 رأس الطلب:</div>
+                        <div class="code-block">
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+  Content-Type: application/json
+                        </div>
+                        
+                        <div class="response-title">📋 جسم الطلب (JSON):</div>
+                        <div class="code-block">
+{
+  "address": "TFMg1WzjnuMXTneLtXicz2hRLBjSGWiCz6",
+  "network": "TRC20"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 الاستجابة الناجحة:</div>
+                        <div class="code-block">
+{
+  "status": "success",
+  "message": "تم حفظ العنوان بنجاح"
+}
+                        </div>
+                        
+                        <div class="response-title">📋 جلب العنوان المحفوظ:</div>
+                        <div class="code-block">
+GET https://yourbot.com/api/v1/myaddress
+Headers:
+  X-API-Key: مفتاح_API_الخاص_بك
+
+{
+  "status": "success",
+  "address": "TFMg1WzjnuMXTneLtXicz2hRLBjSGWiCz6",
+  "network": "TRC20"
+}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📊 حالات الطلبات -->
+                <section id="order-statuses" class="section">
+                    <h2 class="section-title">📊 حالات الطلبات</h2>
+                    <div class="endpoint">
+                        <strong>أنواع حالات الطلبات المتاحة</strong>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                            <div style="background: #d4edda; padding: 15px; border-radius: 8px; border-right: 5px solid #28a745;">
+                                <span class="status-badge status-success">⏳ pending</span>
+                                <div style="color: #155724; margin-top: 8px; font-weight: bold;">قيد الانتظار</div>
+                            </div>
+                            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; border-right: 5px solid #ffc107;">
+                                <span class="status-badge status-warning">🔄 processing</span>
+                                <div style="color: #856404; margin-top: 8px; font-weight: bold;">جاري التنفيذ</div>
+                            </div>
+                            <div style="background: #d4edda; padding: 15px; border-radius: 8px; border-right: 5px solid #28a745;">
+                                <span class="status-badge status-success">✅ completed</span>
+                                <div style="color: #155724; margin-top: 8px; font-weight: bold;">مكتمل</div>
+                            </div>
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-right: 5px solid #dc3545;">
+                                <span class="status-badge status-error">❌ failed</span>
+                                <div style="color: #721c24; margin-top: 8px; font-weight: bold;">فشل</div>
+                            </div>
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-right: 5px solid #dc3545;">
+                                <span class="status-badge status-error">🚫 cancelled</span>
+                                <div style="color: #721c24; margin-top: 8px; font-weight: bold;">ملغي</div>
+                            </div>
+                            <div style="background: #e2e3e5; padding: 15px; border-radius: 8px; border-right: 5px solid #6c757d;">
+                                <span class="status-badge status-warning">⏸️ pending</span>
+                                <div style="color: #383d41; margin-top: 8px; font-weight: bold;">معلق</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                const sectionTitle = targetSection.querySelector('.section-title').textContent;
+                document.getElementById('mainTitle').textContent = sectionTitle;
+                document.getElementById('mainSubtitle').textContent = 'تفاصيل ' + sectionTitle;
+            }
+            
+            document.getElementById('contentBody').scrollTop = 0;
+        }
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('data-section')) {
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    
+                    const sectionId = this.getAttribute('data-section');
+                    
+                    showSection(sectionId);
+                    
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+        
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            if (window.innerWidth <= 768 && 
+                sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                e.target !== menuToggle) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('authentication');
+        });
+        
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section.active');
+            const contentBody = document.getElementById('contentBody');
+            const scrollPosition = contentBody.scrollTop;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollPosition >= sectionTop) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
