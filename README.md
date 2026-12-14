@@ -1,3 +1,5 @@
+<img src="assets/usdt-api-cover.svg" alt="USDT/YER Broker API" width="100%" />
+
 # USDT/YER Broker API Docs
 
 توثيق API عربي لبوت وسيط آلي لبيع وشراء USDT مقابل الريال اليمني.
