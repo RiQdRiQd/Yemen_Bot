@@ -17,6 +17,6 @@
 
 التوثيق الكامل موجود في ملف `index.html`، وهو منشور عبر GitHub Pages:
 
-https://riqdriqd.github.io/usdt-yer-broker-api-docs/
+https://riyadhalwah.github.io/usdt-yer-broker-api-docs/
 
 > تنبيه: جميع القيم الواردة في الأمثلة توضيحية فقط، ولا تمثل مفاتيح أو عناوين أو بيانات حقيقية.
